@@ -17,6 +17,8 @@ public interface PersonDAO {
 
     int updateIncome(Integer personId, double income);
 
+    int updatePerson(Integer personId, String firstName, String lastName, LocalDate dob, double income);
+
     int deletePerson(Integer personId);
 
 }

@@ -120,6 +120,28 @@ public class PersonDaoImpl implements PersonDAO {
     }
 
     @Override
+    public int updatePerson(Integer personId, String firstName, String lastName, LocalDate dob, double income) {
+        int rows = 0;
+        String sql = "UPDATE person " + "SET first_name = ? , last_name = ?, dob = ?, income = ? " + "WHERE person_id = ? ";
+
+        try (Connection connection = DatabaseManager.getInstance().getConnection();
+             PreparedStatement stmt = connection.prepareStatement(sql)) {
+
+            stmt.setString(1, firstName);
+            stmt.setString(2, lastName);
+            stmt.setDate(3, java.sql.Date.valueOf(dob));
+            stmt.setDouble(4, income);
+            stmt.setInt(5, personId);
+
+            rows = stmt.executeUpdate();
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+        return rows;
+    }
+
+    @Override
     public int deletePerson(Integer personId) {
         int rows = 0;
         String sql = "DELETE FROM person " + "WHERE person_id = ? ";
