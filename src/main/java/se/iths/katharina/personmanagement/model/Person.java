@@ -18,6 +18,13 @@ public class Person {
         this.income = income;
     }
 
+    public Person(String firstName, String lastName, LocalDate dob, Double income) {
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.dob = dob;
+        this.income = income;
+    }
+
     public Integer getId() {
         return id;
     }
