@@ -1,7 +1,7 @@
-package se.iths.katharina.jdbctraining.dao;
+package se.iths.katharina.personmanagement.dao;
 
 import se.iths.katharina.dbconnection.DatabaseManager;
-import se.iths.katharina.jdbctraining.model.Person;
+import se.iths.katharina.personmanagement.model.Person;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;

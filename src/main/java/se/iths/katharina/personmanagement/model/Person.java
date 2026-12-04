@@ -1,6 +1,7 @@
-package se.iths.katharina.jdbctraining.model;
+package se.iths.katharina.personmanagement.model;
 
 import java.time.LocalDate;
+import java.util.Locale;
 
 public class Person {
     private Integer id;
@@ -43,5 +44,10 @@ public class Person {
                 + ", född " + dob
                 + ", inkomst: " + String.format("%.2f", income)
                 + " kr";
+    }
+
+    public static String formatIncome(double income) {
+        return String.format(Locale.forLanguageTag("sv-SE"),
+                "%,.2f", income) + " kr";
     }
 }
