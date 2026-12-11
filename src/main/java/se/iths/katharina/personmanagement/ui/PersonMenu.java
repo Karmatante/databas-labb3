@@ -67,7 +67,16 @@ public class PersonMenu {
 
     private void showAllPersons() {
         printHeading("VISA ALLA PERSONER");
-        printPersons(personDAO.getAllPersons());
+
+        List<Person> persons = personDAO.getAllPersons();
+
+        if (!persons.isEmpty()) {
+            printInfo("Antal registrerade personer: "
+                    + persons.size());
+            IO.println("");
+        }
+
+        printPersons(persons);
     }
 
     private void findPersonById() {
@@ -79,7 +88,7 @@ public class PersonMenu {
             return;
         }
 
-        IO.println(person);
+        printPersonDetails(person);
     }
 
     private void findPersonByIncome() {
@@ -149,11 +158,7 @@ public class PersonMenu {
             return;
         }
 
-        IO.println("Person: " + person.getFirstName()
-                + " " + person.getLastName());
-
-        IO.println("Nuvarande inkomst: "
-                + Person.formatIncome(person.getIncome()));
+        printPersonDetails(person);
 
         Double income = readIncome(
                 "Den uppdaterade inkomsten är: ", null, true);
@@ -234,7 +239,7 @@ public class PersonMenu {
             return;
         }
 
-        IO.println(person);
+        printPersonDetails(person);
 
         while (true) {
             String confirmation = IO.readln(
@@ -407,11 +412,49 @@ public class PersonMenu {
         }
 
         for (Person person : persons) {
-            IO.println(person);
-            IO.println(Ansi.BRIGHT_BLACK + "────────────────────────────────────────────" + Ansi.RESET);
+            IO.println(Ansi.BRIGHT_CYAN + "#" + person.getId()
+                    + Ansi.RESET + " " + Ansi.BOLD
+                    + person.getFirstName() + " "
+                    + person.getLastName() + Ansi.RESET);
+
+            IO.println(Ansi.BRIGHT_BLACK
+                    + "   Födelsedatum    Inkomst"
+                    + Ansi.RESET);
+
+            IO.println(String.format("   %-15s %s",
+                    person.getDob(),
+                    Person.formatIncome(person.getIncome())));
+
+            IO.println("");
         }
 
+        IO.println(Ansi.BRIGHT_BLACK
+                + "────────────────────────────────────────────"
+                + Ansi.RESET);
+
         return true;
+    }
+
+    private void printPersonDetails(Person person) {
+        IO.println("");
+
+        IO.println(Ansi.BOLD + Ansi.BRIGHT_CYAN
+                + "PERSONUPPGIFTER" + Ansi.RESET);
+
+        IO.println(Ansi.BRIGHT_BLACK
+                + "────────────────────────────────────────────"
+                + Ansi.RESET);
+
+        IO.println("ID:              " + person.getId());
+        IO.println("Namn:            " + person.getFirstName()
+                + " " + person.getLastName());
+        IO.println("Födelsedatum:    " + person.getDob());
+        IO.println("Inkomst:         "
+                + Person.formatIncome(person.getIncome()));
+
+        IO.println(Ansi.BRIGHT_BLACK
+                + "────────────────────────────────────────────"
+                + Ansi.RESET);
     }
 
     private void printMenuOption(int number, String text) {

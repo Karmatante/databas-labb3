@@ -49,7 +49,7 @@ public class Person {
     public String toString() {
         return id + ". " + firstName + " " + lastName
                 + ", född " + dob
-                + ", inkomst: " + String.format("%.2f", income)
+                + ", inkomst: "
                 + " kr";
     }
 
